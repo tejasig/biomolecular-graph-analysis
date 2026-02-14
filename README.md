@@ -2,39 +2,79 @@
 
 ## Overview
 
-This project investigates the structural organization of biomolecular assemblies using graph-theoretic representations derived from structural (PDB) data. The central objective is to construct mathematically structured models that preserve geometric and interaction-based features of molecular complexes while enabling systematic network analysis.
+This project studies the structural organization of biomolecular assemblies through graph-theoretic representations derived from structural (PDB) data. The objective is to construct mathematically structured models that preserve geometric interaction features while enabling systematic analysis of connectivity and structural cohesion.
 
-## Project Description
+Rather than treating graph construction as a black-box abstraction, the project explicitly examines how modelling assumptions — particularly distance-based interaction thresholds — induce specific topological properties in the resulting network.
 
-Biomolecular complexes can be represented as graphs by defining adjacency relations through distance-based interaction criteria. This project develops a computational pipeline that:
+---
 
-- Parses structural data (PDB files)
-- Constructs adjacency and distance matrices
-- Generates graph representations of molecular assemblies
-- Applies network-theoretic measures to examine connectivity patterns and structural organization
+## Conceptual Framework
 
-The work focuses on understanding how interaction thresholds influence graph topology and how network properties reflect underlying structural features of biomolecular systems.
+Given a biomolecular complex with spatial coordinates, we define a family of threshold graphs \( G_\epsilon \) parameterized by an interaction radius \( \epsilon \). The adjacency matrix is constructed as:
 
-## Technical Approach
+\[
+A_{ij} =
+\begin{cases}
+1 & \text{if } d_{ij} \leq \epsilon \\
+0 & \text{otherwise}
+\end{cases}
+\]
 
-The implementation involves:
+where \( d_{ij} \) denotes Euclidean distance between selected structural elements (atoms or residues).
 
-- Distance-based interaction modelling
-- Graph construction from atomic/residue-level data
-- Matrix-based representation (adjacency and distance matrices)
-- Structural connectivity analysis using standard graph metrics
+Varying \( \epsilon \) induces connectivity transitions, allowing the study of:
 
-The project emphasizes interpretability and mathematically grounded modelling choices.
+- Emergence of connected components
+- Degree distributions
+- Clustering behaviour
+- Interface connectivity between substructures
 
-## Supervision
+This framing makes explicit the relationship between geometric constraints and induced graph topology.
 
-Conducted under the guidance of  
+---
+
+## Graph-Theoretic Concepts Engaged
+
+The analysis draws upon standard tools from graph theory and network science, including:
+
+- Adjacency and distance matrices  
+- Connected component analysis  
+- Degree centrality  
+- Local clustering coefficients  
+- Threshold graph behaviour and connectivity transitions  
+
+The focus is not merely on computing these quantities, but on interpreting how they reflect underlying structural organization in biomolecular systems.
+
+---
+
+## Computational Approach
+
+The computational pipeline consists of:
+
+1. Structured parsing of PDB coordinate data  
+2. Construction of pairwise distance matrices  
+3. Threshold-based adjacency generation  
+4. Graph construction and metric evaluation  
+5. Analysis of connectivity across interaction scales  
+
+The implementation emphasizes reproducibility, modular design, and transparency of modelling assumptions.
+
+---
+
+## Research Context
+
+This work was conducted under the guidance of  
+
 **Dr. Debayan Chakraborty**  
 Department of Theoretical Physics  
-The Institute of Mathematical Sciences (IMSc), Chennai
+The Institute of Mathematical Sciences (IMSc), Chennai  
+
+The project serves as an exploratory investigation into how mathematically grounded graph models can be used to study structural organization in biomolecular assemblies.
+
+---
 
 ## Code Availability
 
-This repository serves as a high-level summary of the project.
-The full implementation is archived in a private GitHub research repository.
+This repository provides a high-level overview of the project.
 
+The full implementation, including computational notebooks and supporting analysis scripts, is archived in a private GitHub research repository.
