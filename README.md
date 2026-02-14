@@ -33,7 +33,8 @@ Conducted under the guidance of
 Department of Theoretical Physics  
 The Institute of Mathematical Sciences (IMSc), Chennai
 
-## Repository Status
+## Code Availability
 
-This repository serves as a public overview of the project.  
-The full implementation is maintained in a private GitHub research repository.
+This repository serves as a high-level summary of the project.
+The full implementation is archived in a private GitHub research repository.
+
